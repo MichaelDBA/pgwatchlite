@@ -162,6 +162,101 @@ pgWatchLite supports additional dashboard content through plugins. Plugin defini
 
 Plugin configuration format, supported query types, and examples should be added here from the current plugin configuration and implementation.
 
+
+## Plugin Support
+
+pgWatchLite supports additional dashboard content through plugins. Plugin definitions can provide graph or table views that appear as their own dashboard tabs.
+
+## Plugin Configuration
+
+Plugins are defined in `pgwatchlite.ini` using a section named `[plugin:<plugin_id>]`. The plugin ID is the unique identifier used for that plugin.
+
+The following settings are used in a plugin section:
+
+| Setting | Description |
+|---|---|
+| `name` | Display name shown for the plugin in the dashboard |
+| `contexts` | Comma-separated list of PostgreSQL context IDs where the plugin is available |
+| `queries` | Path to the plugin's Python query file |
+| `enabled` | Enables or disables the plugin (`yes` or `no`) |
+| `type` | Selects the presentation type: `grid`, `graph_snapshot`, or `graph_timeseries` |
+| `mode` | Selects the data mode: `realtime` or `historical` |
+| `refresh` | Refresh interval, in seconds |
+
+The `type` and `mode` settings control different aspects of the plugin:
+
+- `type` determines how the plugin's results are displayed.
+- `mode` determines whether the plugin uses live query results or historically collected results.
+
+### Plugin Configuration Examples
+
+**Grid with realtime data**
+
+This example displays the query results in a table and runs the plugin query when the plugin is refreshed.
+
+```ini
+[plugin:sample_people]
+name = Sample People
+contexts = michaelv2_pg18
+queries = plugins/samplepeople.py
+enabled = yes
+type = grid
+mode = realtime
+refresh = 60
+```
+
+**Time-series graph with historical data**
+
+This example displays a time-series graph using historically collected plugin data.
+
+```ini
+[plugin:goapron_counts]
+name = Top GoApron Counts
+contexts = heroku
+queries = plugins/goapron_counts.py
+enabled = yes
+type = graph_timeseries
+mode = historical
+refresh = 60
+```
+
+### Plugin Display Types
+
+The supported `type` values are:
+
+| Type | Display |
+|---|---|
+| `grid` | Displays query results as a table. |
+| `graph_snapshot` | Displays a bar chart based on the current query result. |
+| `graph_timeseries` | Displays a line chart using time-series samples. |
+
+### Plugin Data Modes
+
+The supported `mode` values are:
+
+| Mode | Behavior |
+|---|---|
+| `realtime` | Executes the plugin query to obtain current results. |
+| `historical` | Uses previously collected plugin samples. |
+
+### SQL Column Aliases for Graphs
+
+Graph plugins use SQL result-column aliases to identify the fields used for charting:
+
+- `graph_x_<name>` identifies the X-axis or grouping field.
+- `graph_y_<name>` identifies a Y-axis metric. A query can return multiple `graph_y_` columns to produce multiple chart series.
+- The text after the prefix is used to derive the displayed field or metric label.
+
+For `graph_snapshot`, the query result supplies the categories and metric values for the bar chart. The result must include an X field (`graph_x_...`) and at least one Y metric (`graph_y_...`).
+
+For `graph_timeseries`, the sample timestamp supplies the time axis. The `graph_x_...` field identifies the grouping value, and each `graph_y_...` field supplies a metric series. This allows a plugin to display multiple metrics and/or groups over time.
+
+A `grid` plugin displays the query's returned columns directly and does not require the graph aliases.
+
+The examples above are taken from the current `pgwatchlite.ini` configuration. The exact SQL conventions and query examples should be expanded alongside the plugin query files.
+
+
+
 ## Architecture
 
 At a high level, pgWatchLite consists of:
