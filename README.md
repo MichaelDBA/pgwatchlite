@@ -120,7 +120,9 @@ Configured plugins can add additional tabs to the dashboard. The application sup
 
 ## Historical Monitoring
 
-pgWatchLite includes a historical collection component separate from the normal live dashboard refresh.
+pgWatchLite incorporates historical data directly into the dashboard. Rather than using a separate historical monitoring tab, individual charts provide timeline selectors that allow users to view data over different time ranges.
+
+Historical data is collected independently of the normal live dashboard refresh cycle and stored for later retrieval. This allows users to examine performance trends and activity over time without leaving the dashboard section they are working in.
 
 Historical samples are persisted in a local SQLite database:
 
