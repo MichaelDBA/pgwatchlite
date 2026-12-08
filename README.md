@@ -112,6 +112,7 @@ The Temporary I/O History chart tracks changes in PostgreSQL temporary I/O count
 
 The Alerts tab displays recorded alert and clear events across configured database contexts. The interface provides an option to clear stored alert history.
 
+
 ### Plugin Tabs
 
 Configured plugins can add additional tabs to the dashboard. The application supports plugin-defined graph and table displays.
@@ -156,7 +157,8 @@ The availability and completeness of query statistics depend on the PostgreSQL s
 
 pgWatchLite records alert and clear events and displays them in the Alerts tab. Events are associated with their database monitoring context.
 
-Alert thresholds, notification channels, and delivery configuration should be described here after confirming the current alert configuration and implementation.
+Currently, the only implemented alert is: 
+activity overload
 
 
 ## Plugin Support
@@ -264,21 +266,17 @@ At a high level, pgWatchLite consists of:
 - **Dashboard frontend:** Displays live and historical information in the browser, including charts.
 - **Plugins:** Extend the dashboard with additional graph or table content.
 
-The application uses Flask for its web interface. The exact module responsibilities and data flows should be expanded from the current source tree.
+The application uses Flask for its web interface. 
 
 ## Installation
 
-> **Installation instructions to be completed against the current release.** The exact supported Python versions, operating systems, dependency list, and installation commands should be verified before publishing.
+Just download the files to a specific directory, making sure you have the subdirectories in place for:
+data
+plugins
 
-At a minimum, an installation guide should cover:
+Requires Flask:
+`py -m pip install Flask`
 
-1. Supported operating systems and Python version.
-2. Required Python packages.
-3. Obtaining the pgWatchLite application files.
-4. Creating and editing the configuration file.
-5. Configuring PostgreSQL connection credentials securely.
-6. Starting the application.
-7. Opening the dashboard in a browser.
 
 ## Configuration
 
