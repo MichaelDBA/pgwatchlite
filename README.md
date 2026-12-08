@@ -6,6 +6,8 @@ pgWatchLite is a browser-based monitoring dashboard for PostgreSQL. It brings li
 
 > **Project status:** Actively evolving. Features and configuration details may change as the project develops.
 
+<img width="1678" height="736" alt="image" src="https://github.com/user-attachments/assets/55ecd30c-36e2-47f7-9e6b-83ddd5d59d44" />
+
 ---
 
 ## Table of Contents
