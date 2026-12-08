@@ -156,18 +156,12 @@ pgWatchLite records alert and clear events and displays them in the Alerts tab. 
 
 Alert thresholds, notification channels, and delivery configuration should be described here after confirming the current alert configuration and implementation.
 
-## Plugin Support
-
-pgWatchLite supports additional dashboard content through plugins. Plugin definitions can provide graph or table views that appear as their own dashboard tabs.
-
-Plugin configuration format, supported query types, and examples should be added here from the current plugin configuration and implementation.
-
 
 ## Plugin Support
 
 pgWatchLite supports additional dashboard content through plugins. Plugin definitions can provide graph or table views that appear as their own dashboard tabs.
 
-## Plugin Configuration
+### Plugin Configuration
 
 Plugins are defined in `pgwatchlite.ini` using a section named `[plugin:<plugin_id>]`. The plugin ID is the unique identifier used for that plugin.
 
