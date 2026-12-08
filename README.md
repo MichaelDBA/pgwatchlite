@@ -249,4 +249,4 @@ Planned work will be documented here as project priorities are established.
 
 ## License
 
-Add the project license and copyright information here before publishing the repository.
+MIT License
