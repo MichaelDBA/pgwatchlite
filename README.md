@@ -121,7 +121,7 @@ Configured plugins can add additional tabs to the dashboard. The application sup
 
 ## Historical Monitoring
 
-pgWatchLite incorporates historical data directly into the dashboard. Rather than using a separate historical monitoring tab, individual charts provide timeline selectors that allow users to view data over different time ranges.
+pgWatchLite incorporates historical data directly into the dashboard. Individual charts provide timeline selectors that allow users to view data over different time ranges.
 
 Historical data is collected independently of the normal live dashboard refresh cycle and stored for later retrieval. This allows users to examine performance trends and activity over time without leaving the dashboard section they are working in.
 
@@ -131,7 +131,7 @@ Historical samples are persisted in a local SQLite database:
 data/pgwatchlite_history.db
 ```
 
-Historical data supports charts and trend views across monitoring contexts. The historical interface provides timeline selections such as:
+The historical interface provides timeline selections such as:
 
 - Last 1 hour
 - Last 6 hours
@@ -158,7 +158,7 @@ The availability and completeness of query statistics depend on the PostgreSQL s
 pgWatchLite records alert and clear events and displays them in the Alerts tab. Events are associated with their database monitoring context.
 
 Currently, the only implemented alert is: 
-activity overload
+activity overload,  where the number of active transactions exceeds CPU capability.
 
 
 ## Plugin Support
@@ -292,15 +292,34 @@ The configuration documentation should describe each supported section and optio
 - Alert settings and notification configuration.
 - Plugin configuration.
 
-**A complete option-by-option reference should be added after validating it against the current sample INI file and configuration-loading code.**
+
 
 ## Running pgWatchLite
 
 The application is started using Python. The exact command, working-directory requirements, and production deployment recommendations should be confirmed for the release being documented.
 
-Once running, open the configured web address and port in a browser.
+Once running, open the configured web address and port in a browser.  If running locally:
+`localhost:8080`
 
 For deployments beyond localhost, review the listener address and network-access controls before exposing the dashboard to other machines.
+
+For database connectivity, this program relies on:
+- Setting **PGPASSWORD** environment variable from the shell where **pgwatchlite** is invoked.
+- connection settings in user's **.pgpass** (Linux) or **pgpass.conf** (windows).
+- **trust** in pg_hba.conf
+
+On Windows, if running from PowerShell, set the location of the PG Password file:
+`[Environment]::SetEnvironmentVariable("PGPASSFILE", "$env:APPDATA\postgresql\pgpass.conf", "User")`
+
+For email alerts using SMTP (like Google), you must set the google apps password:
+- Open Google App Passwords.
+- Sign in to your google account.
+- Make sure Two-Step Verification is enabled.
+- Create an App Password. Name it pgWatchLite.
+- Google will generate a 16-character password.
+- Replace the environment variable in PowerShell:
+- $env:PGWATCHLITE_SMTP_PASSWORD = "the password"
+
 
 ## Troubleshooting
 
