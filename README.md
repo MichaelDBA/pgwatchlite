@@ -320,6 +320,8 @@ For email alerts using SMTP (like Google), you must set the google apps password
 - Replace the environment variable in PowerShell:
 - $env:PGWATCHLITE_SMTP_PASSWORD = "the password"
 
+For other SMTP accounts, it may just be the user's email account password.
+
 
 ## Troubleshooting
 
