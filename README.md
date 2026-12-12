@@ -109,7 +109,6 @@ Plugins extend the dashboard with additional graph and table tabs. They are conf
 | `queries` | Path to the plugin's Python query file |
 | `enabled` | Enable or disable the plugin (`yes` or `no`) |
 | `type` | Display type: `grid`, `graph_snapshot`, or `graph_timeseries` |
-| `mode` | Data mode: `realtime` or `historical` |
 | `refresh` | Refresh interval in seconds |
 
 The `type` setting determines how results are displayed. The `mode` setting determines whether data comes from live queries or historical samples.
@@ -125,7 +124,6 @@ contexts = michaelv2_pg18
 queries = plugins/samplepeople.py
 enabled = yes
 type = grid
-mode = realtime
 refresh = 60
 ```
 
@@ -138,7 +136,6 @@ contexts = heroku
 queries = plugins/goapron_counts.py
 enabled = yes
 type = graph_timeseries
-mode = historical
 refresh = 60
 ```
 
@@ -150,12 +147,6 @@ refresh = 60
 | `graph_snapshot` | Displays a bar chart based on the current query result. |
 | `graph_timeseries` | Displays a line chart using historical samples. |
 
-### Plugin Data Modes
-
-| Mode | Behavior |
-|---|---|
-| `realtime` | Executes the plugin query to obtain current results. |
-| `historical` | Uses previously collected plugin samples. |
 
 ### SQL Column Aliases for Graphs
 
