@@ -1,8 +1,9 @@
+
 # pgWatchLite
 
 **Lightweight, browser-based PostgreSQL monitoring**
 
-pgWatchLite is a browser-based monitoring dashboard for PostgreSQL. It brings live database activity, operational visibility, historical trends, and query-performance information together in one interface.
+pgWatchLite provides a browser-based dashboard for monitoring PostgreSQL activity, performance, replication, storage, and historical trends.
 
 > **Project status:** Actively evolving. Features and configuration details may change as the project develops.
 
@@ -31,107 +32,43 @@ pgWatchLite is a browser-based monitoring dashboard for PostgreSQL. It brings li
 
 ## Overview
 
-pgWatchLite is designed to make important PostgreSQL activity easy to observe without requiring a large monitoring stack. The application presents information through a web interface organized into focused tabs.
-
-The dashboard includes live monitoring, historical data, query-performance analysis, replication visibility, storage information, and alert history. Multiple PostgreSQL monitoring contexts can be selected from the interface.
+pgWatchLite brings PostgreSQL monitoring into a single interface without requiring a large monitoring stack. Multiple PostgreSQL monitoring contexts can be managed from the dashboard.
 
 ## Features
 
 - Browser-based monitoring dashboard.
 - Multiple PostgreSQL monitoring contexts.
-- Configurable dashboard refresh interval.
-- Live session and blocking information.
-- Transaction throughput and database activity metrics.
-- Replication and WAL visibility.
-- Storage summaries, largest tables and indexes, and bloat information.
-- Query-performance statistics and temporary I/O information.
-- Historical metric collection and charts.
-- Persistent historical data stored locally in SQLite.
+- Configurable dashboard refresh.
+- Live sessions, blocking, locks, and transaction activity.
+- Replication, WAL, and checkpoint monitoring.
+- Database storage, table and index statistics, and bloat estimates.
+- Query-performance statistics and temporary I/O monitoring.
+- Historical metrics and charts backed by SQLite.
 - Alert history.
 - Plugin-based dashboard extensions.
 
 ## Dashboard Tour
 
-The interface is organized into tabs.
+The dashboard is organized into focused tabs:
 
-### Dashboard
-
-The Dashboard provides a high-level view of the selected PostgreSQL context, including:
-
-- Server and database information.
-- Database size and PostgreSQL version.
-- Connection, activity, blocking, TPS, and cache-hit indicators.
-- Session activity, contention, and TPS history.
-- Tuple activity.
-- WAL and checkpoint activity.
-
-### Live Sessions
-
-The Live Sessions tab provides a view of current PostgreSQL sessions. It includes session summaries, filtering, and session details.
-
-Available filters include session state and searches for username, database, and SQL text. The session list can display query text and session timing information.
-
-### Blocking & Locks
-
-The Blocking & Locks tab displays current blocking relationships and blocked sessions, including information about the blocked and blocking processes.
-
-### Replication
-
-The Replication tab provides visibility into PostgreSQL replication, including:
-
-- Standby connections and replication state.
-- Replication slots.
-- Replication configuration.
-- WAL generation information.
-- Historical replication lag.
-
-### Storage & Objects
-
-The Storage & Objects tab provides database storage information, including:
-
-- Storage summary and distribution.
-- Storage growth history.
-- Largest tables and indexes.
-- Historical table growth.
-- Historical table and index bloat estimates.
-
-### Query Performance
-
-The Query Performance tab presents query statistics and performance information, including:
-
-- Tracked statements.
-- Total execution time.
-- Total calls.
-- Temporary data written.
-- Temporary files created.
-- Top-query charts and a query detail table.
-
-The Temporary I/O History chart tracks changes in PostgreSQL temporary I/O counters over time. It displays temporary bytes written and temporary files created together on a single logarithmic Y-axis. A timeline selector controls the historical time window.
-
-### Alerts
-
-The Alerts tab displays recorded alert and clear events across configured database contexts. The interface provides an option to clear stored alert history.
-
-
-### Plugin Tabs
-
-Configured plugins can add additional tabs to the dashboard. The application supports plugin-defined graph and table displays.
-
----
+- **Dashboard:** Server information, database size, connections, activity, blocking, TPS, cache hit ratio, tuple activity, and WAL/checkpoint metrics.
+- **Live Sessions:** Current sessions with filtering and query details.
+- **Blocking & Locks:** Blocking relationships and affected sessions.
+- **Replication:** Standby connections, replication slots, configuration, WAL generation, and historical replication lag.
+- **Storage & Objects:** Storage summaries, largest tables and indexes, growth history, and bloat estimates.
+- **Query Performance:** Query statistics, execution time, call counts, temporary I/O, and top-query charts.
+- **Alerts:** Recorded alert and clear events across monitoring contexts.
+- **Plugin Tabs:** Additional graph and table views supplied by configured plugins.
 
 ## Historical Monitoring
 
-pgWatchLite incorporates historical data directly into the dashboard. Individual charts provide timeline selectors that allow users to view data over different time ranges.
-
-Historical data is collected independently of the normal live dashboard refresh cycle and stored for later retrieval. This allows users to examine performance trends and activity over time without leaving the dashboard section they are working in.
-
-Historical samples are persisted in a local SQLite database:
+Historical metrics are collected independently of the live dashboard refresh cycle and stored locally in SQLite:
 
 ```text
 data/pgwatchlite_history.db
 ```
 
-The historical interface provides timeline selections such as:
+A global Timeline selector controls the historical time window across the dashboard. Available ranges include:
 
 - Last 1 hour
 - Last 6 hours
@@ -141,56 +78,45 @@ The historical interface provides timeline selections such as:
 - Last 7 days
 - Forever
 
-Some PostgreSQL statistics are cumulative counters. For these metrics, charts can display changes between samples rather than the lifetime counter total. Counter resets are handled so that negative changes are not presented as negative activity.
+The selected timeline is remembered independently for each monitoring context during the browser session.
 
-Historical collection intervals, retention behavior, and the exact set of collected metrics should be documented here from the current configuration and collector implementation.
+For cumulative PostgreSQL counters, historical charts calculate changes between samples. Counter resets are handled to prevent negative activity from appearing in charts.
 
 ## Query Performance
 
-The Query Performance tab uses PostgreSQL query statistics to help identify statements contributing to database workload.
+The Query Performance tab uses PostgreSQL query statistics to identify statements contributing to database workload.
 
-The view includes summary metrics, charts ranking queries by execution time and call count, and a detailed query list. Temporary I/O information is also available, including a historical view of temporary bytes written and temporary files created.
+It includes execution-time and call-count summaries, top-query charts, and a detailed query list. Temporary I/O metrics include temporary bytes written and temporary files created, with a historical chart tracking changes over time.
 
-The availability and completeness of query statistics depend on the PostgreSQL statistics facilities enabled and configured on the monitored server.
+Query-statistics availability depends on the PostgreSQL statistics facilities enabled on the monitored server.
 
 ## Alerts
 
-pgWatchLite records alert and clear events and displays them in the Alerts tab. Events are associated with their database monitoring context.
+pgWatchLite records alert and clear events by monitoring context.
 
-Currently, the only implemented alert is: 
-activity overload,  where the number of active transactions exceeds CPU capability.
-
+The currently implemented alert is **activity overload**, triggered when active transactions exceed CPU capability. The Alerts tab also provides an option to clear stored alert history.
 
 ## Plugin Support
 
-pgWatchLite supports additional dashboard content through plugins. Plugin definitions can provide graph or table views that appear as their own dashboard tabs.
+Plugins extend the dashboard with additional graph and table tabs. They are configured in `pgwatchlite.ini` using sections named `[plugin:<plugin_id>]`.
 
 ### Plugin Configuration
 
-Plugins are defined in `pgwatchlite.ini` using a section named `[plugin:<plugin_id>]`. The plugin ID is the unique identifier used for that plugin.
-
-The following settings are used in a plugin section:
-
 | Setting | Description |
 |---|---|
-| `name` | Display name shown for the plugin in the dashboard |
-| `contexts` | Comma-separated list of PostgreSQL context IDs where the plugin is available |
+| `name` | Dashboard display name |
+| `contexts` | Comma-separated PostgreSQL context IDs |
 | `queries` | Path to the plugin's Python query file |
-| `enabled` | Enables or disables the plugin (`yes` or `no`) |
-| `type` | Selects the presentation type: `grid`, `graph_snapshot`, or `graph_timeseries` |
-| `mode` | Selects the data mode: `realtime` or `historical` |
-| `refresh` | Refresh interval, in seconds |
+| `enabled` | Enable or disable the plugin (`yes` or `no`) |
+| `type` | Display type: `grid`, `graph_snapshot`, or `graph_timeseries` |
+| `mode` | Data mode: `realtime` or `historical` |
+| `refresh` | Refresh interval in seconds |
 
-The `type` and `mode` settings control different aspects of the plugin:
+The `type` setting determines how results are displayed. The `mode` setting determines whether data comes from live queries or historical samples.
 
-- `type` determines how the plugin's results are displayed.
-- `mode` determines whether the plugin uses live query results or historically collected results.
-
-### Plugin Configuration Examples
+### Plugin Examples
 
 **Grid with realtime data**
-
-This example displays the query results in a table and runs the plugin query when the plugin is refreshed.
 
 ```ini
 [plugin:sample_people]
@@ -205,8 +131,6 @@ refresh = 60
 
 **Time-series graph with historical data**
 
-This example displays a time-series graph using historically collected plugin data.
-
 ```ini
 [plugin:goapron_counts]
 name = Top GoApron Counts
@@ -220,17 +144,13 @@ refresh = 60
 
 ### Plugin Display Types
 
-The supported `type` values are:
-
 | Type | Display |
 |---|---|
 | `grid` | Displays query results as a table. |
 | `graph_snapshot` | Displays a bar chart based on the current query result. |
-| `graph_timeseries` | Displays a line chart using time-series samples. |
+| `graph_timeseries` | Displays a line chart using historical samples. |
 
 ### Plugin Data Modes
-
-The supported `mode` values are:
 
 | Mode | Behavior |
 |---|---|
@@ -239,119 +159,126 @@ The supported `mode` values are:
 
 ### SQL Column Aliases for Graphs
 
-Graph plugins use SQL result-column aliases to identify the fields used for charting:
+Graph plugins use SQL result-column aliases to identify chart fields:
 
 - `graph_x_<name>` identifies the X-axis or grouping field.
-- `graph_y_<name>` identifies a Y-axis metric. A query can return multiple `graph_y_` columns to produce multiple chart series.
-- The text after the prefix is used to derive the displayed field or metric label.
+- `graph_y_<name>` identifies a Y-axis metric. Multiple Y columns create multiple chart series.
+- The text following each prefix is used to derive the displayed label.
 
-For `graph_snapshot`, the query result supplies the categories and metric values for the bar chart. The result must include an X field (`graph_x_...`) and at least one Y metric (`graph_y_...`).
+For `graph_snapshot`, the query supplies categories and metric values.
 
-For `graph_timeseries`, the sample timestamp supplies the time axis. The `graph_x_...` field identifies the grouping value, and each `graph_y_...` field supplies a metric series. This allows a plugin to display multiple metrics and/or groups over time.
+For `graph_timeseries`, sample timestamps provide the time axis, while the X and Y aliases identify grouping values and metric series.
 
-A `grid` plugin displays the query's returned columns directly and does not require the graph aliases.
-
-The examples above are taken from the current `pgwatchlite.ini` configuration. The exact SQL conventions and query examples should be expanded alongside the plugin query files.
-
-
+Grid plugins display returned columns directly and do not require graph aliases.
 
 ## Architecture
 
-At a high level, pgWatchLite consists of:
+pgWatchLite consists of several primary components:
 
-- **Web application:** Serves the dashboard and its API endpoints.
-- **Database access layer:** Connects to configured PostgreSQL contexts and retrieves monitoring information.
-- **SQL query definitions:** Contains the SQL used to collect PostgreSQL metrics and query statistics.
-- **Historical collector:** Collects historical samples and stores them in SQLite.
-- **Dashboard frontend:** Displays live and historical information in the browser, including charts.
-- **Plugins:** Extend the dashboard with additional graph or table content.
-
-The application uses Flask for its web interface. 
+- **Web application:** Flask-based dashboard and API endpoints.
+- **Database access layer:** Connects to configured PostgreSQL contexts.
+- **SQL query definitions:** Supplies monitoring and query-statistics queries.
+- **Historical collector:** Collects metrics and stores them in SQLite.
+- **Dashboard frontend:** Displays live and historical information.
+- **Plugins:** Extend the dashboard with additional content.
 
 ## Installation
 
-Just download the files to a specific directory, making sure you have the subdirectories in place for:
-data
-plugins
+Download the repository files into an application directory, preserving the required subdirectories:
 
-Requires Flask:
-`py -m pip install Flask`
+```text
+data/
+plugins/
+```
 
+Install Flask:
+
+```powershell
+py -m pip install Flask
+```
 
 ## Configuration
 
-pgWatchLite uses an INI-style configuration file. The application also supports selecting the configuration file through the `PGWATCHLITE_CONFIG` environment variable.
+pgWatchLite uses an INI-style configuration file. The configuration file can also be specified through the `PGWATCHLITE_CONFIG` environment variable.
 
-The configuration documentation should describe each supported section and option, including:
+Configuration covers:
 
 - Web listener address and port.
-- Logging level and log-file location.
-- Monitoring behavior and refresh settings.
-- PostgreSQL monitoring contexts and connection parameters.
-- Historical collection settings.
-- Alert settings and notification configuration.
-- Plugin configuration.
-
-
+- Logging and log-file settings.
+- Monitoring contexts and PostgreSQL connection parameters.
+- Dashboard refresh and monitoring behavior.
+- Historical collection.
+- Alerts and notifications.
+- Plugin definitions.
 
 ## Running pgWatchLite
 
-The application is started using Python. The exact command, working-directory requirements, and production deployment recommendations should be confirmed for the release being documented.
+Start the application using Python from its application directory. Once running, open the configured address and port in a browser.
 
-Once running, open the configured web address and port in a browser.  If running locally:
-`localhost:8080`
+For a local installation:
 
-For deployments beyond localhost, review the listener address and network-access controls before exposing the dashboard to other machines.
+```text
+http://localhost:8080
+```
 
-For database connectivity, this program relies on:
-- Setting **PGPASSWORD** environment variable from the shell where **pgwatchlite** is invoked.
-- connection settings in user's **.pgpass** (Linux) or **pgpass.conf** (windows).
-- **trust** in pg_hba.conf
+### PostgreSQL Authentication
 
-On Windows, if running from PowerShell, set the location of the PG Password file:
-`[Environment]::SetEnvironmentVariable("PGPASSFILE", "$env:APPDATA\postgresql\pgpass.conf", "User")`
+Database connections can use the following authentication methods:
 
-For email alerts using SMTP (like Google), you must set the google apps password:
-- Open Google App Passwords.
-- Sign in to your google account.
-- Make sure Two-Step Verification is enabled.
-- Create an App Password. Name it pgWatchLite.
-- Google will generate a 16-character password.
-- Replace the environment variable in PowerShell:
-- $env:PGWATCHLITE_SMTP_PASSWORD = "the password"
+- `PGPASSWORD` environment variable.
+- User password files: `.pgpass` on Linux or `pgpass.conf` on Windows.
+- `trust` authentication configured in `pg_hba.conf`.
 
-For other SMTP accounts, it may just be the user's email account password.
+On Windows, PowerShell can set the password-file location with:
 
+```powershell
+[Environment]::SetEnvironmentVariable("PGPASSFILE", "$env:APPDATA\postgresql\pgpass.conf", "User")
+```
+
+### SMTP Email Alerts
+
+For Gmail SMTP, create a Google App Password:
+
+1. Enable Two-Step Verification on your Google account.
+2. Open Google App Passwords.
+3. Create an app password named `pgWatchLite`.
+4. Set the generated password in PowerShell:
+
+```powershell
+$env:PGWATCHLITE_SMTP_PASSWORD = "the password"
+```
+
+Other SMTP providers may use their regular account password, depending on their authentication requirements.
 
 ## Troubleshooting
 
-### The dashboard cannot connect to PostgreSQL
+### Dashboard Cannot Connect to PostgreSQL
 
 Check that:
 
 - The PostgreSQL server is running.
-- The configured host and port are correct.
-- The database is accepting TCP/IP connections where required.
-- The configured credentials have the necessary access.
+- Host and port settings are correct.
+- TCP/IP connections are permitted where required.
+- Credentials have the necessary permissions.
 - Network firewalls permit the connection.
 
-### Historical charts do not show data
+### Historical Charts Show No Data
 
 Check that:
 
 - Historical collection is enabled and running.
-- The selected PostgreSQL context is reachable.
+- The selected context is reachable.
 - The SQLite history database can be created and written.
-- Enough collection intervals have elapsed to display a trend.
-- The selected timeline includes the available samples.
+- Enough collection intervals have elapsed.
+- The selected timeline includes available samples.
 
-### A chart reports that it is waiting for additional samples
+### Chart Is Waiting for Additional Samples
 
-Some historical charts need more than one sample to calculate changes between observations. Allow the collector to gather additional samples and check again.
+Some charts require multiple samples to calculate changes between observations. Allow the collector to gather additional samples.
 
-### Query statistics are missing or incomplete
+### Query Statistics Are Missing or Incomplete
 
-Verify that the PostgreSQL statistics features required by the query-performance view are installed and configured on the monitored server.
+Verify that the PostgreSQL statistics facilities required by the Query Performance view are installed and configured.
 
 ---
 
