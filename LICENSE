@@ -1,21 +1,56 @@
-MIT License
+# pgWatchLite Proprietary Software License
 
-Copyright (c) 2026 Michael Vitale
+Copyright (c) 2026 [Copyright Holder]. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. Ownership
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+pgWatchLite, including its original source code, compiled executables, documentation, design, and associated materials, is proprietary software owned by [Copyright Holder].
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+No ownership rights are transferred to the user under this license.
+
+## 2. Grant of License
+
+Subject to the terms of this license, [Copyright Holder] grants the user a limited, non-exclusive, non-transferable, revocable license to install and use the compiled pgWatchLite application for personal or internal business purposes.
+
+This license applies only to the compiled application distributed by [Copyright Holder].
+
+## 3. Restrictions
+
+The user may not, directly or indirectly:
+
+- Modify, alter, adapt, or create derivative works of pgWatchLite.
+- Decompile, disassemble, reverse engineer, or otherwise attempt to obtain the application's source code, except where such restriction is prohibited by applicable law.
+- Copy, reproduce, publish, distribute, sublicense, lease, rent, or resell pgWatchLite.
+- Redistribute the application, in whole or in part, without prior written permission.
+- Remove, alter, or obscure copyright notices, proprietary notices, or other ownership markings.
+- Use pgWatchLite as the basis for developing or distributing a competing product.
+
+Users may configure the application through its documented configuration options. Such configuration does not grant permission to modify the application itself.
+
+## 4. Intellectual Property
+
+All rights, title, and interest in pgWatchLite remain with [Copyright Holder]. All rights not expressly granted under this license are reserved.
+
+## 5. Termination
+
+This license terminates automatically if the user violates any of its terms. Upon termination, the user must stop using pgWatchLite and destroy all copies in their possession or control.
+
+## 6. Disclaimer of Warranty
+
+pgWatchLite is provided "AS IS", without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.
+
+## 7. Limitation of Liability
+
+To the maximum extent permitted by applicable law, [Copyright Holder] shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or business arising from the use of or inability to use pgWatchLite.
+
+## 8. Third-Party Components
+
+pgWatchLite may include third-party software components that are subject to their own licenses. Those licenses continue to apply to their respective components and are not replaced by this license.
+
+## 9. Governing Law
+
+This license shall be governed by the laws of [State/Country], without regard to its conflict-of-law provisions.
+
+---
+
+All rights reserved.
