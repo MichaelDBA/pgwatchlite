@@ -175,18 +175,8 @@ pgWatchLite consists of several primary components:
 
 ## Installation
 
-Download the repository files into an application directory, preserving the required subdirectories:
+Download the appropriate windows or linux zip file under releases.  Then edit pgwatchlite.ini to add valid contexts (PG database instance connection info)
 
-```text
-data/
-plugins/
-```
-
-Install Flask:
-
-```powershell
-py -m pip install Flask
-```
 
 ## Configuration
 
@@ -201,6 +191,13 @@ Configuration covers:
 - Historical collection.
 - Alerts and notifications.
 - Plugin definitions.
+
+## Create the pgwatchlite PG user
+Create a PG user which is dedicated to using the pgwatchlite monitor:
+``` 
+CREATE ROLE pgwatchlite WITH LOGIN PASSWORD 'YourStrongPassword';
+GRANT pg_monitor, pg_read_all_data TO pgwatchlite;
+```
 
 ## Running pgWatchLite
 
