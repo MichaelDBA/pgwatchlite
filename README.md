@@ -131,10 +131,10 @@ refresh = 60
 **Time-series graph with historical data**
 
 ```ini
-[plugin:goapron_counts]
-name = Top GoApron Counts
-contexts = heroku
-queries = plugins/goapron_counts.sql
+[plugin:myapp table_counts]
+name = Top Table Counts
+contexts = mydb
+queries = plugins/top_table_counts.sql
 enabled = yes
 type = graph_timeseries
 refresh = 60
