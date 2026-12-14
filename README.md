@@ -203,9 +203,12 @@ GRANT pg_monitor, pg_read_all_data TO pgwatchlite;
 
 ## Running pgWatchLite
 
-Start the application using Python from its application directory. Once running, open the configured address and port in a browser.
+Start the application using the release binary:
 
-For a local installation:
+- Windows: Run the compiled .exe.
+- Linux: Run the compiled .bin.
+
+For a local installation, reference it in the browser as:
 
 ```text
 http://localhost:8080
