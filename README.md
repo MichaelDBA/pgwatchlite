@@ -176,7 +176,7 @@ pgWatchLite consists of several primary components:
 
 ## Installation
 
-Download the appropriate windows or linux zip file under releases.  Then edit pgwatchlite.ini to add valid contexts (PG database instance connection info)
+Download the appropriate Windows or Linux ZIP file from the GitHub Releases page. Extract the distribution into your desired application directory and edit pgwatchlite.ini to configure your PostgreSQL monitoring contexts.
 
 
 ## Configuration
