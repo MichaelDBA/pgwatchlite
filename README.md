@@ -199,6 +199,7 @@ Create a PG user which is dedicated to using the pgwatchlite monitor:
 ``` 
 CREATE ROLE pgwatchlite WITH LOGIN PASSWORD 'YourStrongPassword';
 GRANT pg_monitor, pg_read_all_data TO pgwatchlite;
+GRANT CONNECT ON DATABASE your_database TO pgwatchlite;
 ```
 
 ## Running pgWatchLite
