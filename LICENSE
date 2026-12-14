@@ -1,20 +1,23 @@
-# pgWatchLite Proprietary Software License
+pgWatchLite Proprietary Software License
 
 Copyright (c) 2026 [Copyright Holder]. All rights reserved.
 
-## 1. Ownership
+
+1. OWNERSHIP
 
 pgWatchLite, including its original source code, compiled executables, documentation, design, and associated materials, is proprietary software owned by [Copyright Holder].
 
 No ownership rights are transferred to the user under this license.
 
-## 2. Grant of License
+
+2. GRANT OF LICENSE
 
 Subject to the terms of this license, [Copyright Holder] grants the user a limited, non-exclusive, non-transferable, revocable license to install and use the compiled pgWatchLite application for personal or internal business purposes.
 
 This license applies only to the compiled application distributed by [Copyright Holder].
 
-## 3. Restrictions
+
+3. RESTRICTIONS
 
 The user may not, directly or indirectly:
 
@@ -27,30 +30,35 @@ The user may not, directly or indirectly:
 
 Users may configure the application through its documented configuration options. Such configuration does not grant permission to modify the application itself.
 
-## 4. Intellectual Property
+
+4. INTELLECTUAL PROPERTY
 
 All rights, title, and interest in pgWatchLite remain with [Copyright Holder]. All rights not expressly granted under this license are reserved.
 
-## 5. Termination
+
+5. TERMINATION
 
 This license terminates automatically if the user violates any of its terms. Upon termination, the user must stop using pgWatchLite and destroy all copies in their possession or control.
 
-## 6. Disclaimer of Warranty
+
+6. DISCLAIMER OF WARRANTY
 
 pgWatchLite is provided "AS IS", without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.
 
-## 7. Limitation of Liability
+
+7. LIMITATION OF LIABILITY
 
 To the maximum extent permitted by applicable law, [Copyright Holder] shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or business arising from the use of or inability to use pgWatchLite.
 
-## 8. Third-Party Components
+
+8. THIRD-PARTY COMPONENTS
 
 pgWatchLite may include third-party software components that are subject to their own licenses. Those licenses continue to apply to their respective components and are not replaced by this license.
 
-## 9. Governing Law
+
+9. GOVERNING LAW
 
 This license shall be governed by the laws of [State/Country], without regard to its conflict-of-law provisions.
 
----
 
 All rights reserved.
