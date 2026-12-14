@@ -193,6 +193,7 @@ Configuration covers:
 - Plugin definitions.
 
 ## Create the pgwatchlite PG user
+
 Create a PG user which is dedicated to using the pgwatchlite monitor:
 ``` 
 CREATE ROLE pgwatchlite WITH LOGIN PASSWORD 'YourStrongPassword';
