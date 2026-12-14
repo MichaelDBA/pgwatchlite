@@ -23,7 +23,7 @@ pgWatchLite provides a browser-based dashboard for monitoring PostgreSQL activit
 - [Architecture](#architecture)
 - [Installation](#installation)
 - [Configuration](#configuration)
-- [Create the pgwatchlite PG User](#Create-the-pgwatchlite-PG-User)
+- [Create the pgwatchlite PG User](#create-the-pgwatchlite-pg-user)
 - [Running pgWatchLite](#running-pgwatchlite)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
@@ -95,7 +95,8 @@ Query-statistics availability depends on the PostgreSQL statistics facilities en
 
 pgWatchLite records alert and clear events by monitoring context.
 
-The currently implemented alert is **activity overload**, triggered when active transactions exceed CPU capability. The Alerts tab also provides an option to clear stored alert history.
+The currently implemented alert is **activity overload**, triggered when active PostgreSQL sessions exceed the CPU-based threshold. The Alerts tab also provides an option to clear stored alert history.
+
 
 ## Plugin Support
 
