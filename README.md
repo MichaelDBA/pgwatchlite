@@ -122,7 +122,7 @@ The `type` setting determines how results are displayed. The `mode` setting dete
 [plugin:sample_people]
 name = Sample People
 contexts = michaelv2_pg18
-queries = plugins/samplepeople.py
+queries = plugins/samplepeople.sql
 enabled = yes
 type = grid
 refresh = 60
