@@ -23,7 +23,7 @@ pgWatchLite provides a browser-based dashboard for monitoring PostgreSQL activit
 - [Architecture](#architecture)
 - [Installation](#installation)
 - [Configuration](#configuration)
-- [Create the pgwatchlite PG User](#Create the pgwatchlite PG User)
+- [Create the pgwatchlite PG User](#Create_pgwatchlite_User)
 - [Running pgWatchLite](#running-pgwatchlite)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
