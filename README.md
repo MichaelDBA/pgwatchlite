@@ -167,7 +167,8 @@ Grid plugins display returned columns directly and do not require graph aliases.
 
 pgWatchLite consists of several primary components:
 
-- **Web application:** Flask-based dashboard and API endpoints.
+- **Web application:** Python application built with Flask, providing the dashboard and API endpoints.
+- **Web server:** Waitress WSGI server handles HTTP requests.
 - **Database access layer:** Connects to configured PostgreSQL contexts.
 - **SQL query definitions:** Supplies monitoring and query-statistics queries.
 - **Historical collector:** Collects metrics and stores them in SQLite.
@@ -178,6 +179,7 @@ pgWatchLite consists of several primary components:
 
 Download the appropriate Windows or Linux ZIP file from the GitHub Releases page. Extract the distribution into your desired application directory and edit `pgwatchlite.ini` to configure your PostgreSQL monitoring contexts.
 
+The Windows and Linux distributions are compiled from Python source using Nuitka. They include the Python runtime, Flask, Waitress, and all required application dependencies. No separate Python installation or pip package installation is required.
 
 ## Configuration
 
@@ -206,7 +208,7 @@ Configuration covers:
 
 ## Create the pgwatchlite PG User
 
-Create a PG user which is dedicated to using the pgwatchlite monitor:
+Create a PostgreSQL user dedicated to monitoring with pgWatchLite:
 ```sql 
 CREATE ROLE pgwatchlite WITH LOGIN PASSWORD 'YourStrongPassword';
 GRANT pg_monitor, pg_read_all_data TO pgwatchlite;
@@ -217,8 +219,8 @@ GRANT CONNECT ON DATABASE your_database TO pgwatchlite;
 
 Start the application using the release binary:
 
-- Windows: Run the compiled pgwatchlite.exe.
-- Linux:   Run the compiled pgwatchlite.bin.
+- Windows: Run the compiled `pgwatchlite.exe`.
+- Linux:   Run the compiled `pgwatchlite.bin`.
 
 For a local installation, reference it in the browser as:
 
