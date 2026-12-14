@@ -89,7 +89,7 @@ The Query Performance tab uses PostgreSQL query statistics to identify statement
 
 It includes execution-time and call-count summaries, top-query charts, and a detailed query list. Temporary I/O metrics include temporary bytes written and temporary files created, with a historical chart tracking changes over time.
 
-Query-statistics availability depends on the PostgreSQL statistics facilities enabled on the monitored server.
+Query-statistics availability depends on the `pg_stat_statements` extension being installed and configured on the monitored server.
 
 ## Alerts
 
@@ -134,7 +134,7 @@ refresh = 60
 [plugin:goapron_counts]
 name = Top GoApron Counts
 contexts = heroku
-queries = plugins/goapron_counts.py
+queries = plugins/goapron_counts.sql
 enabled = yes
 type = graph_timeseries
 refresh = 60
@@ -192,6 +192,17 @@ Configuration covers:
 - Historical collection.
 - Alerts and notifications.
 - Plugin definitions.
+
+### Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| `PGWATCHLITE_HOME` | Overrides the application directory. |
+| `PGWATCHLITE_CONFIG` | Specifies the configuration file location. |
+| `PGWATCHLITE_SECRET_KEY` | Sets the Flask application secret key. |
+| `PGWATCHLITE_SMTP_PASSWORD` | Supplies the SMTP authentication password. |
+| `PGPASSFILE` | Specifies the PostgreSQL password file location. |
+
 
 ## Create the pgwatchlite PG User
 
@@ -272,7 +283,7 @@ Some charts require multiple samples to calculate changes between observations. 
 
 ### Query Statistics Are Missing or Incomplete
 
-Verify that the PostgreSQL statistics facilities required by the Query Performance view are installed and configured.
+Verify that `pg_stat_statements` is installed, configured, and available to the monitoring user.
 
 ---
 
