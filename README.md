@@ -108,12 +108,11 @@ Plugins extend the dashboard with additional graph and table tabs. They are conf
 |---|---|
 | `name` | Dashboard display name |
 | `contexts` | Comma-separated PostgreSQL context IDs |
-| `queries` | Path to the plugin's Python query file |
+| `queries` | Path to the plugin's SQL query file |
 | `enabled` | Enable or disable the plugin (`yes` or `no`) |
 | `type` | Display type: `grid`, `graph_snapshot`, or `graph_timeseries` |
 | `refresh` | Refresh interval in seconds |
 
-The `type` setting determines how results are displayed. The `mode` setting determines whether data comes from live queries or historical samples.
 
 ### Plugin Examples
 
@@ -177,7 +176,7 @@ pgWatchLite consists of several primary components:
 
 ## Installation
 
-Download the appropriate Windows or Linux ZIP file from the GitHub Releases page. Extract the distribution into your desired application directory and edit pgwatchlite.ini to configure your PostgreSQL monitoring contexts.
+Download the appropriate Windows or Linux ZIP file from the GitHub Releases page. Extract the distribution into your desired application directory and edit `pgwatchlite.ini` to configure your PostgreSQL monitoring contexts.
 
 
 ## Configuration
@@ -197,7 +196,7 @@ Configuration covers:
 ## Create the pgwatchlite PG User
 
 Create a PG user which is dedicated to using the pgwatchlite monitor:
-``` 
+```sql 
 CREATE ROLE pgwatchlite WITH LOGIN PASSWORD 'YourStrongPassword';
 GRANT pg_monitor, pg_read_all_data TO pgwatchlite;
 GRANT CONNECT ON DATABASE your_database TO pgwatchlite;
@@ -207,8 +206,8 @@ GRANT CONNECT ON DATABASE your_database TO pgwatchlite;
 
 Start the application using the release binary:
 
-- Windows: Run the compiled .exe.
-- Linux: Run the compiled .bin.
+- Windows: Run the compiled pgwatchlite.exe.
+- Linux:   Run the compiled pgwatchlite.bin.
 
 For a local installation, reference it in the browser as:
 
