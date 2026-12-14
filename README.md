@@ -293,6 +293,12 @@ Verify that `pg_stat_statements` is installed, configured, and available to the 
 
 Planned work will be documented here as project priorities are established.
 
+
 ## License
 
-MIT License
+pgWatchLite is proprietary software. All rights are reserved by the copyright holder.
+
+Use of pgWatchLite is subject to the terms and conditions in the [LICENSE](LICENSE) file.
+
+Modification, reverse engineering, redistribution, and resale are prohibited without prior written permission.
+
