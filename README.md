@@ -328,7 +328,7 @@ Planned work will be documented here as project priorities are established.
 
 ## License
 
-pgWatchLite is proprietary software. All rights are reserved by the copyright holder.
+pgWatchLite is proprietary software. All rights are reserved by SQLExec LLC, the copyright holder.
 
 Use of pgWatchLite is subject to the terms and conditions in the [LICENSE](LICENSE) file.
 
