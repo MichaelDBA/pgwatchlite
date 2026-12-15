@@ -205,6 +205,37 @@ Configuration covers:
 | `PGWATCHLITE_SMTP_PASSWORD` | Supplies the SMTP authentication password. |
 | `PGPASSFILE` | Specifies the PostgreSQL password file location. |
 
+### Context Configuration
+Each database connection has a unique context definition used throughout the application.
+
+The [contexts] section specifies which contexts are enabled. Each context is then defined in its own [context:<context_id>] section.
+
+Example:
+
+[contexts]
+enabled = production, development
+
+Example Context definitions:
+[context:production]
+name = Production PostgreSQL
+host = postgres.example.com
+port = 5432
+dbname = production_db
+user = pgwatchlite
+sslmode = prefer
+vcpus = 8
+refresh = 30
+
+[context:development]
+name = Development PostgreSQL
+host = localhost
+port = 5432
+dbname = development_db
+user = pgwatchlite
+sslmode = prefer
+vcpus = 4
+refresh = 60
+
 
 ## Create the pgwatchlite PG User
 
