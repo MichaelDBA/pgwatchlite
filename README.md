@@ -33,7 +33,7 @@ pgWatchLite provides a browser-based dashboard for monitoring PostgreSQL activit
 
 ## Overview
 
-pgWatchLite brings PostgreSQL monitoring into a single interface without requiring a large monitoring stack. Multiple PostgreSQL monitoring contexts can be managed from the dashboard.
+pgWatchLite brings PostgreSQL monitoring into a single interface without requiring a large monitoring stack. Multiple PostgreSQL monitoring contexts can be managed from the dashboard. It currently requires a key at the top of the `pgwatchlite.ini` file. Create an issue to get a free one.
 
 ## Features
 
