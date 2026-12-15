@@ -1,20 +1,20 @@
 pgWatchLite Proprietary Software License
 
-Copyright (c) 2026 [Copyright Holder]. All rights reserved.
+Copyright (c) 2026 SQLExec LLC. All rights reserved.
 
 
 1. OWNERSHIP
 
-pgWatchLite, including its original source code, compiled executables, documentation, design, and associated materials, is proprietary software owned by [Copyright Holder].
+pgWatchLite, including its original source code, compiled executables, documentation, design, and associated materials, is proprietary software owned by SQLExec LLC.
 
 No ownership rights are transferred to the user under this license.
 
 
 2. GRANT OF LICENSE
 
-Subject to the terms of this license, [Copyright Holder] grants the user a limited, non-exclusive, non-transferable, revocable license to install and use the compiled pgWatchLite application for personal or internal business purposes.
+Subject to the terms of this license, SQLExec LLC grants the user a limited, non-exclusive, non-transferable, revocable license to install and use the compiled pgWatchLite application for personal or internal business purposes.
 
-This license applies only to the compiled application distributed by [Copyright Holder].
+This license applies only to the compiled application distributed by SQLExec LLC.
 
 
 3. RESTRICTIONS
@@ -33,7 +33,7 @@ Users may configure the application through its documented configuration options
 
 4. INTELLECTUAL PROPERTY
 
-All rights, title, and interest in pgWatchLite remain with [Copyright Holder]. All rights not expressly granted under this license are reserved.
+All rights, title, and interest in pgWatchLite remain with SQLExec LLC. All rights not expressly granted under this license are reserved.
 
 
 5. TERMINATION
@@ -48,7 +48,7 @@ pgWatchLite is provided "AS IS", without warranty of any kind, express or implie
 
 7. LIMITATION OF LIABILITY
 
-To the maximum extent permitted by applicable law, [Copyright Holder] shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or business arising from the use of or inability to use pgWatchLite.
+To the maximum extent permitted by applicable law, SQLExec LLC shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data, profits, or business arising from the use of or inability to use pgWatchLite.
 
 
 8. THIRD-PARTY COMPONENTS
@@ -58,7 +58,7 @@ pgWatchLite may include third-party software components that are subject to thei
 
 9. GOVERNING LAW
 
-This license shall be governed by the laws of [State/Country], without regard to its conflict-of-law provisions.
+This license shall be governed by the laws of the state of Virginia, USA, without regard to its conflict-of-law provisions.
 
 
 All rights reserved.
