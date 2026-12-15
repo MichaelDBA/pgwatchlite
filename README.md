@@ -236,7 +236,7 @@ user = pgwatchlite
 sslmode = prefer
 vcpus = 4
 refresh = 60
-
+```
 
 ## Create the pgwatchlite PG User
 
