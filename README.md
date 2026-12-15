@@ -206,16 +206,17 @@ Configuration covers:
 | `PGPASSFILE` | Specifies the PostgreSQL password file location. |
 
 ### Context Configuration
+
 Each database connection has a unique context definition used throughout the application.
 
-The [contexts] section specifies which contexts are enabled. Each context is then defined in its own [context:<context_id>] section.
+The `[contexts]` section specifies which contexts are enabled. Each context is then defined in its own `[context:<context_id>]` section.
 
-Example:
+**Example:**
 
+```ini
 [contexts]
 enabled = production, development
 
-Example Context definitions:
 [context:production]
 name = Production PostgreSQL
 host = postgres.example.com
